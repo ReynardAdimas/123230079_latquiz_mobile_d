@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lat_kuis/pages/list_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -22,7 +23,8 @@ class _LoginPageState extends State<LoginPage> {
           content: Text("Berhasil Login"),
           backgroundColor: Colors.green,
         )
-      );
+      ); 
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ListPage(username: usn,)));
     }
     else
     {
