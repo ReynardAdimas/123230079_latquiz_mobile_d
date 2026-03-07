@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lat_kuis/components/card.dart';
+import 'package:lat_kuis/pages/details_page.dart';
 import '../services/game_service.dart';
 import '../models/data.dart';
 
@@ -92,17 +93,28 @@ class _ListPageState extends State<ListPage> {
                 }
 
                 return ListView.builder(
+              
                   itemCount: filterData.length,
                   itemBuilder: (context, index) {
                     final game = filterData[index]; 
                     // print("Title: ${game.title}"); 
                     // print("Description: ${game.description}");
-                    return CardGame(
+                    return InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context, 
+                          MaterialPageRoute(
+                            builder: (context) => DetailsPage(game: game)
+                          )
+                        );
+                      }, 
+                      child: CardGame(
                       title: game.title, 
                       publisher: "${game.publisher} - ${game.date}", 
                       image: game.cover, 
                       description: game.description
-                      );
+                      ),
+                    );
                   } 
                 );
               }
