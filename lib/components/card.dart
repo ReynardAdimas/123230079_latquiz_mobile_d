@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:lat_kuis/models/data.dart';
 
 class CardGame extends StatelessWidget {
-  final String title; 
-  final String publisher; 
-  final String image;
-  final String description;
+  final Game game; 
+  final VoidCallback onLike; 
   const CardGame({
     super.key, 
-    required this.title, 
-    required this.publisher, 
-    required this.image, 
-    required this.description
+    required this.game, 
+    required this.onLike
   });
 
   @override
@@ -24,7 +21,7 @@ class CardGame extends StatelessWidget {
          ClipRRect(
           borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
           child: Image.network(
-            image, 
+            game.cover, 
             height: 180,
             width: double.infinity,
             fit: BoxFit.cover,
@@ -36,7 +33,7 @@ class CardGame extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                title, 
+                game.title, 
                 style: TextStyle(
                   fontWeight: FontWeight.bold, 
                   fontSize: 16
@@ -44,14 +41,24 @@ class CardGame extends StatelessWidget {
               ), 
               SizedBox(height: 4,), 
               Text(
-                publisher, 
+                game.publisher, 
                 style: TextStyle(color: Colors.grey),
               ), 
               SizedBox(height: 6,), 
               Text(
-                description, 
+                game.description, 
                 maxLines: 2, 
                 overflow: TextOverflow.ellipsis,
+              ), 
+              SizedBox(height: 10,), 
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: onLike, 
+                    icon: Icon(game.isLiked ? Icons.favorite : Icons.favorite_border, color: Colors.red,)
+                  ), 
+                  Text("${game.likes} likes")
+                ],
               )
             ],
           ),

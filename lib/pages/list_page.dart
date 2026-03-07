@@ -19,6 +19,18 @@ class _ListPageState extends State<ListPage> {
   void initState() {
     super.initState(); 
     games = GameService.fetchGames();
+  } 
+
+  void likeLogic(Game game) {
+    setState(() {
+      if(game.isLiked) {
+        game.likes--; 
+        game.isLiked = false;
+      } else {
+        game.likes++; 
+        game.isLiked = true;
+      }
+    });
   }
   @override
   Widget build(BuildContext context) {
@@ -109,10 +121,10 @@ class _ListPageState extends State<ListPage> {
                         );
                       }, 
                       child: CardGame(
-                      title: game.title, 
-                      publisher: "${game.publisher} - ${game.date}", 
-                      image: game.cover, 
-                      description: game.description
+                        game: game,
+                        onLike: () {
+                          likeLogic(game);
+                        },
                       ),
                     );
                   } 

@@ -5,6 +5,7 @@ class Game {
   String publisher;
   int likes;
   String description;
+  bool isLiked;
 
   Game({
     required this.cover,
@@ -13,6 +14,7 @@ class Game {
     required this.publisher,
     this.likes = 0,
     required this.description,
+    this.isLiked = false
   });
 
   factory Game.fromJson(Map<String, dynamic> json) {
